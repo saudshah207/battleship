@@ -6,6 +6,9 @@ export class Gameboard {
 
   #ships = {};
 
+  #missedShots = {};
+  #hitShots = {};
+
   // ships shouldn't overlap
   placeShip(row, column, length, orientation) {
     if (!this.isValidCoordinate(row) || !this.isValidCoordinate(column))
@@ -13,37 +16,60 @@ export class Gameboard {
 
     const ship = new Ship(length, orientation);
 
-    occupiedCoordinates = [];
+    const occupiedCoordinates = [];
 
-    coordinate = [row, column];
-    occupiedCoordinates.push(coordinate);
+    let coordinates = [row, column];
 
-    if (this.#isShipAtCoordinate(coordinate)) return null;
+    occupiedCoordinates.push(coordinates);
+
+    if (this.#getShip(coordinates)) return null;
 
     for (let count = 0; count < length - 1; count++) {
       if (orientation === "horizontal") column++;
       else row++;
 
-      coordinate = [row, column];
-      occupiedCoordinates.push(coordinate);
+      coordinates = [row, column];
+      occupiedCoordinates.push(coordinates);
 
-      if (this.#isShipAtCoordinate(coordinate)) return null;
+      if (this.#getShip(coordinates)) return null;
     }
 
-    for (const coordinate of occupiedCoordinates) {
-      this.#ships[coordinate] = ship;
+    for (const coordinates of occupiedCoordinates) {
+      this.#ships[coordinates] = ship;
     }
 
     return occupiedCoordinates;
   }
 
-  isValidCoordinate(coordinate) {
+  isValidCoordinate(coordinates) {
     return (
-      coordinate >= this.#minCoordinate && coordinate <= this.#maxCoordinate
+      coordinates >= this.#minCoordinate && coordinates <= this.#maxCoordinate
     );
   }
 
-  #isShipAtCoordinate(coordinate) {
-    return Boolean(this.#ships[coordinate]);
+  #getShip(coordinates) {
+    return this.#ships[coordinates];
+  }
+
+  recieveAttack(row, column) {
+    const coordinates = [row, column];
+
+    const ship = this.#getShip(coordinates);
+
+    const alreadyShot =
+      this.#hitShots[coordinates] || this.#missedShots[coordinates];
+
+    if (alreadyShot) return;
+
+    if (ship) {
+      ship.hit();
+      this.#hitShots[coordinates] = true;
+
+      return true;
+    }
+
+    this.#missedShots[coordinates] = true;
+
+    return false;
   }
 }

@@ -23,9 +23,9 @@ describe("Ship's hit method works as expected", () => {
   });
 });
 
-describe("Gameboard's placeShip method works as expected", () => {
-  const gameboard = new Gameboard();
+const gameboard = new Gameboard();
 
+describe("Gameboard's placeShip method works as expected", () => {
   test("Places ship correctly", () => {
     expect(gameboard.placeShip(2, 0, 3, "vertical")).toEqual([
       [2, 0],
@@ -40,5 +40,21 @@ describe("Gameboard's placeShip method works as expected", () => {
 
   test("Doesn't place ship if it overlaps with existing ships", () => {
     expect(gameboard.placeShip(3, 0, 2, "horizontal")).toBe(null);
+  });
+});
+
+describe("Gameboard's recieveAttack method works as expected", () => {
+  test("reports hit or miss correctly", () => {
+    expect(gameboard.recieveAttack(2, 0)).toBe(true);
+    expect(gameboard.recieveAttack(4, 0)).toBe(true);
+
+    expect(gameboard.recieveAttack(7, 4)).toBe(false);
+  });
+
+  test("Doesn't recieve attack at already hit or miss coordinates", () => {
+    expect(gameboard.recieveAttack(2, 0)).toBe(undefined);
+    expect(gameboard.recieveAttack(4, 0)).toBe(undefined);
+
+    expect(gameboard.recieveAttack(7, 4)).toBe(undefined);
   });
 });
