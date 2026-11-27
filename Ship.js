@@ -8,6 +8,14 @@ export class Ship {
     this.#orientation = orientation;
   }
 
+  get length() {
+    return this.#length;
+  }
+
+  get orientation() {
+    return this.#orientation;
+  }
+
   get hits() {
     return this.#hits;
   }

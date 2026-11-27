@@ -44,7 +44,7 @@ describe("Gameboard's placeShip method works as expected", () => {
 });
 
 describe("Gameboard's recieveAttack method works as expected", () => {
-  test("reports hit or miss correctly", () => {
+  test("Reports hit or miss correctly", () => {
     expect(gameboard.recieveAttack(2, 0)).toBe(true);
     expect(gameboard.recieveAttack(4, 0)).toBe(true);
 

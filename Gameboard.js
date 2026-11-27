@@ -17,28 +17,18 @@ export class Gameboard {
 
   // ships shouldn't overlap
   placeShip(row, column, length, orientation) {
-    if (!this.isValidCoordinate(row) || !this.isValidCoordinate(column))
+    if (!this.#isValidCoordinate(row) || !this.#isValidCoordinate(column))
       return null;
 
     const ship = new Ship(length, orientation);
 
-    const occupiedCoordinates = [];
+    const [isOverlapping, occupiedCoordinates] = this.#isShipOverlapping(
+      row,
+      column,
+      ship,
+    );
 
-    let coordinates = [row, column];
-
-    occupiedCoordinates.push(coordinates);
-
-    if (this.#getShip(coordinates)) return null;
-
-    for (let count = 0; count < length - 1; count++) {
-      if (orientation === "horizontal") column++;
-      else row++;
-
-      coordinates = [row, column];
-      occupiedCoordinates.push(coordinates);
-
-      if (this.#getShip(coordinates)) return null;
-    }
+    if (isOverlapping) return null;
 
     for (const coordinates of occupiedCoordinates) {
       this.#ships[coordinates] = ship;
@@ -47,7 +37,29 @@ export class Gameboard {
     return occupiedCoordinates;
   }
 
-  isValidCoordinate(coordinates) {
+  #isShipOverlapping(row, column, ship) {
+    const occupiedCoordinates = [];
+    
+    let coordinates = [row, column];
+
+    occupiedCoordinates.push(coordinates);
+
+    if (this.#getShip(coordinates)) return [true, occupiedCoordinates];
+
+    for (let count = 0; count < ship.length - 1; count++) {
+      if (ship.orientation === "horizontal") column++;
+      else row++;
+
+      coordinates = [row, column];
+      occupiedCoordinates.push(coordinates);
+
+      if (this.#getShip(coordinates)) return [true, occupiedCoordinates];
+    }
+
+    return [false, occupiedCoordinates];
+  }
+
+  #isValidCoordinate(coordinates) {
     return (
       coordinates >= this.#minCoordinate && coordinates <= this.#maxCoordinate
     );
