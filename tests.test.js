@@ -1,6 +1,7 @@
 import { describe, expect, test } from "@jest/globals";
 import { Ship } from "./Ship.js";
 import { Gameboard } from "./Gameboard.js";
+import { Player } from "./Player.js";
 
 const ship = new Ship(3);
 
@@ -71,5 +72,44 @@ describe("Gameboard can report whether all ships have been sunk", () => {
     gameboard.recieveAttack(3, 5);
 
     expect(gameboard.allShipsSunk).toBe(true);
+  });
+});
+
+describe("Players have their own gameboard", () => {
+  const playerOne = new Player(new Gameboard(), "Saud"),
+    playerTwo = new Player(new Gameboard(), "Other");
+
+  playerOne.gameboard.placeShip(9, 0, 4, "horizontal");
+  playerOne.gameboard.placeShip(0, 9, 4, "vertical");
+  playerOne.gameboard.placeShip(9, 0, 4, "horizontal");
+
+  playerTwo.gameboard.placeShip(9, 0, 4, "horizontal");
+  playerTwo.gameboard.placeShip(5, 4, 2, "vertical");
+  playerTwo.gameboard.placeShip(6, 2, 1, "vertical");
+
+  test("Players can place their ships independently of each other", () => {
+    expect(Object.keys(playerOne.gameboard.ships)).toEqual([
+      "9,0",
+      "9,1",
+      "9,2",
+      "9,3",
+
+      "0,9",
+      "1,9",
+      "2,9",
+      "3,9",
+    ]);
+
+    expect(Object.keys(playerTwo.gameboard.ships)).toEqual([
+      "9,0",
+      "9,1",
+      "9,2",
+      "9,3",
+
+      "5,4",
+      "6,4",
+
+      "6,2",
+    ]);
   });
 });

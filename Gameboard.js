@@ -11,6 +11,10 @@ export class Gameboard {
 
   #allShipsSunk = false;
 
+  get ships() {
+    return this.#ships;
+  }
+
   get allShipsSunk() {
     return this.#allShipsSunk;
   }
@@ -39,7 +43,7 @@ export class Gameboard {
 
   #isShipOverlapping(row, column, ship) {
     const occupiedCoordinates = [];
-    
+
     let coordinates = [row, column];
 
     occupiedCoordinates.push(coordinates);
@@ -59,9 +63,9 @@ export class Gameboard {
     return [false, occupiedCoordinates];
   }
 
-  #isValidCoordinate(coordinates) {
+  #isValidCoordinate(coordinate) {
     return (
-      coordinates >= this.#minCoordinate && coordinates <= this.#maxCoordinate
+      coordinate >= this.#minCoordinate && coordinate <= this.#maxCoordinate
     );
   }
 
