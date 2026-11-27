@@ -1,8 +1,8 @@
 import { Ship } from "./Ship.js";
 
 export class Gameboard {
-  #minCoordinate = 0;
-  #maxCoordinate = 10;
+  static #minCoordinate = 0;
+  static #maxCoordinate = 9;
 
   #ships = {};
 
@@ -21,7 +21,7 @@ export class Gameboard {
 
   // ships shouldn't overlap
   placeShip(row, column, length, orientation) {
-    if (!this.#isValidCoordinate(row) || !this.#isValidCoordinate(column))
+    if (!Gameboard.#isShipPlacementValid(row, column, length, orientation))
       return null;
 
     const ship = new Ship(length, orientation);
@@ -63,10 +63,23 @@ export class Gameboard {
     return [false, occupiedCoordinates];
   }
 
-  #isValidCoordinate(coordinate) {
+  static #isValidCoordinate(coordinate) {
     return (
-      coordinate >= this.#minCoordinate && coordinate <= this.#maxCoordinate
+      coordinate >= Gameboard.#minCoordinate &&
+      coordinate <= Gameboard.#maxCoordinate
     );
+  }
+
+  static #isShipPlacementValid(row, column, length, orientation) {
+    const areCoordinatesValid =
+      Gameboard.#isValidCoordinate(row) && Gameboard.#isValidCoordinate(column);
+
+    const isPlacementOnBoard =
+      areCoordinatesValid && orientation === "vertical"
+        ? row + length <= Gameboard.#maxCoordinate
+        : column + length <= Gameboard.#maxCoordinate;
+
+    return areCoordinatesValid && isPlacementOnBoard;
   }
 
   #getShip(coordinates) {

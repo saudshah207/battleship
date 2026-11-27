@@ -42,6 +42,11 @@ describe("Gameboard's placeShip method works as expected", () => {
   test("Doesn't place ship if it overlaps with existing ships", () => {
     expect(gameboard.placeShip(3, 0, 2, "horizontal")).toBe(null);
   });
+
+  test("Doesn't place ship if it goes off board", () => {
+    expect(gameboard.placeShip(9, 0, 4, "vertical")).toBe(null);
+    expect(gameboard.placeShip(0, 9, 2, "horizontal")).toBe(null);
+  });
 });
 
 describe("Gameboard's recieveAttack method works as expected", () => {
