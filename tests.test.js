@@ -58,3 +58,18 @@ describe("Gameboard's recieveAttack method works as expected", () => {
     expect(gameboard.recieveAttack(7, 4)).toBe(undefined);
   });
 });
+
+describe("Gameboard can report whether all ships have been sunk", () => {
+  gameboard.placeShip(3, 4, 2, "horizontal");
+
+  test("Reports sunk state correctly", () => {
+    gameboard.recieveAttack(3, 0);
+
+    expect(gameboard.allShipsSunk).toBe(false);
+
+    gameboard.recieveAttack(3, 4);
+    gameboard.recieveAttack(3, 5);
+
+    expect(gameboard.allShipsSunk).toBe(true);
+  });
+});

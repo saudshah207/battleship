@@ -9,6 +9,12 @@ export class Gameboard {
   #missedShots = {};
   #hitShots = {};
 
+  #allShipsSunk = false;
+
+  get allShipsSunk() {
+    return this.#allShipsSunk;
+  }
+
   // ships shouldn't overlap
   placeShip(row, column, length, orientation) {
     if (!this.isValidCoordinate(row) || !this.isValidCoordinate(column))
@@ -65,11 +71,18 @@ export class Gameboard {
       ship.hit();
       this.#hitShots[coordinates] = true;
 
+      this.#haveAllShipsSunk();
+
       return true;
     }
 
     this.#missedShots[coordinates] = true;
 
     return false;
+  }
+
+  #haveAllShipsSunk() {
+    this.#allShipsSunk =
+      Object.keys(this.#hitShots).length === Object.keys(this.#ships).length;
   }
 }
