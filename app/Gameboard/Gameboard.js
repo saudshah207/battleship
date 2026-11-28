@@ -1,4 +1,4 @@
-import { Ship } from "./Ship.js";
+import { Ship } from "../Ship/Ship.js";
 
 export class Gameboard {
   static #minCoordinate = 0;

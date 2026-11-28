@@ -1,8 +1,8 @@
 import { describe, expect, test } from "@jest/globals";
-import { Ship } from "./Ship.js";
-import { Gameboard } from "./Gameboard.js";
-import { Player } from "./Player.js";
-import { attackAsComputer } from "./computerAttack.js";
+import { Ship } from "./Ship/Ship.js";
+import { Gameboard } from "./Gameboard/Gameboard.js";
+import { Player } from "./Player/Player.js";
+import { attackAsComputer } from "./Player/computerAttack.js";
 
 const ship = new Ship(3);
 

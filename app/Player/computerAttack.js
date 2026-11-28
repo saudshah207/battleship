@@ -1,4 +1,4 @@
-import { maxGameboardCoordinate } from "./Gameboard.js";
+import { maxGameboardCoordinate } from "../Gameboard/Gameboard.js";
 
 export function attackAsComputer(opponentGameboard) {
   let hitOrMiss;
