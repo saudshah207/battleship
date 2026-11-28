@@ -15,4 +15,8 @@ export class Player {
   get name() {
     return this.#name;
   }
+
+  attack(row, column, opponentGameboard) {
+    return opponentGameboard.recieveAttack(row, column);
+  }
 }

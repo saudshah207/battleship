@@ -19,6 +19,10 @@ export class Gameboard {
     return this.#allShipsSunk;
   }
 
+  static get maxCoordinate() {
+    return Gameboard.#maxCoordinate;
+  }
+
   // ships shouldn't overlap
   placeShip(row, column, length, orientation) {
     if (!Gameboard.#isShipPlacementValid(row, column, length, orientation))
@@ -115,3 +119,5 @@ export class Gameboard {
       Object.keys(this.#hitShots).length === Object.keys(this.#ships).length;
   }
 }
+
+export const maxGameboardCoordinate = Gameboard.maxCoordinate;

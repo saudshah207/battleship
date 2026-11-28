@@ -2,6 +2,7 @@ import { describe, expect, test } from "@jest/globals";
 import { Ship } from "./Ship.js";
 import { Gameboard } from "./Gameboard.js";
 import { Player } from "./Player.js";
+import { attackAsComputer } from "./computerAttack.js";
 
 const ship = new Ship(3);
 
@@ -82,7 +83,9 @@ describe("Gameboard can report whether all ships have been sunk", () => {
 
 describe("Players have their own gameboard", () => {
   const playerOne = new Player(new Gameboard(), "Saud"),
-    playerTwo = new Player(new Gameboard(), "Other");
+    playerTwo = new Player(new Gameboard(), "Computer");
+
+  playerTwo.attack = attackAsComputer;
 
   playerOne.gameboard.placeShip(9, 0, 4, "horizontal");
   playerOne.gameboard.placeShip(0, 9, 4, "vertical");
@@ -116,5 +119,13 @@ describe("Players have their own gameboard", () => {
 
       "6,2",
     ]);
+  });
+
+  test("Players can attack each other's gameboards", () => {
+    expect(playerOne.attack(5, 3, playerTwo.gameboard)).toBe(false);
+    expect(playerOne.attack(5, 4, playerTwo.gameboard)).toBe(true);
+    expect(playerOne.attack(5, 4, playerTwo.gameboard)).toBe(undefined);
+
+    expect(playerTwo.attack(playerOne.gameboard)).not.toBe(undefined);
   });
 });
