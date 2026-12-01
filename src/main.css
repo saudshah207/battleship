@@ -3,3 +3,36 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+:root {
+  --standard-spacing: 1rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.grid {
+  display: grid;
+
+  --board-columns: 10;
+
+  grid-template-columns: repeat(var(--board-columns), 1fr);
+  grid-auto-rows: auto;
+  grid-auto-columns: auto;
+}
+
+.standard-gap {
+  gap: calc(var(--standard-spacing) * 4);
+}
+
+.gameboard {
+  flex: 1;
+}
+
+.gameboard-cell {
+  width: 100%;
+  aspect-ratio: 1;
+
+  border: 1px solid #000000;
+}
