@@ -1,4 +1,4 @@
-import { maxGameboardCoordinate } from "../Gameboard/Gameboard.js";
+import { getRandomCoordinate as getRandomGameboardCoordinate } from "../Gameboard/Gameboard.js";
 
 export function attackAsComputer(opponentGameboard) {
   let hitOrMiss;
@@ -11,8 +11,4 @@ export function attackAsComputer(opponentGameboard) {
   } while (hitOrMiss === undefined);
 
   return hitOrMiss;
-}
-
-function getRandomGameboardCoordinate() {
-  return Math.floor(Math.random() * (maxGameboardCoordinate + 1));
 }

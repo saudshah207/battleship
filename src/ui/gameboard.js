@@ -26,4 +26,24 @@ function generateCells(gameboard) {
   }
 }
 
-export { selectors, generateCells };
+function populateWithShips(gameboard) {
+  gameboard.populateWithShipsRandomly(gameboard);
+}
+
+function update(gameboard, gameboardElement) {
+  const ships = gameboard.ships;
+
+  let row, column;
+
+  for (const coordinates of Object.keys(ships)) {
+    [row, column] = coordinates.split(",");
+
+    const cell = gameboardElement.querySelector(
+      `[data-row="${row}"][data-column="${column}"]`,
+    );
+
+    if (cell) cell.textContent = "S";
+  }
+}
+
+export { selectors, generateCells, populateWithShips, update };

@@ -19,10 +19,6 @@ export class Gameboard {
     return this.#allShipsSunk;
   }
 
-  static get maxCoordinate() {
-    return Gameboard.#maxCoordinate;
-  }
-
   // ships shouldn't overlap
   placeShip(row, column, length, orientation) {
     if (!Gameboard.#isShipPlacementValid(row, column, length, orientation))
@@ -118,6 +114,29 @@ export class Gameboard {
     this.#allShipsSunk =
       Object.keys(this.#hitShots).length === Object.keys(this.#ships).length;
   }
+
+  static getRandomCoordinate() {
+    return Math.floor(Math.random() * (Gameboard.#maxCoordinate + 1));
+  }
+
+  populateWithShipsRandomly() {
+    const ships = Ship.getStandardShipSet();
+
+    for (const ship of ships) {
+      for (let count = 0; count < ship.quantity; count++) {
+        let isShipPlaced = false;
+
+        do {
+          isShipPlaced = this.placeShip(
+            Gameboard.getRandomCoordinate(),
+            Gameboard.getRandomCoordinate(),
+            ship.length,
+            ship.orientation,
+          );
+        } while (!isShipPlaced);
+      }
+    }
+  }
 }
 
-export const maxGameboardCoordinate = Gameboard.maxCoordinate;
+export const getRandomCoordinate = Gameboard.getRandomCoordinate;
