@@ -3,12 +3,16 @@ import { getRandomCoordinate as getRandomGameboardCoordinate } from "../Gameboar
 export function attackAsComputer(opponentGameboard) {
   let hitOrMiss;
 
+  let row, column;
+
   do {
-    hitOrMiss = opponentGameboard.recieveAttack(
-      getRandomGameboardCoordinate(),
-      getRandomGameboardCoordinate(),
-    );
+    row = getRandomGameboardCoordinate();
+    column = getRandomGameboardCoordinate();
+
+    hitOrMiss = opponentGameboard.recieveAttack(row, column);
+
+    console.log("Trying to hit or miss");
   } while (hitOrMiss === undefined);
 
-  return hitOrMiss;
+  return [hitOrMiss, [row, column]];
 }

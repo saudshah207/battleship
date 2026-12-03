@@ -22,6 +22,11 @@
   grid-auto-columns: auto;
 }
 
+.flex-center {
+  justify-content: center;
+  align-items: center;
+}
+
 .standard-gap {
   gap: calc(var(--standard-spacing) * 4);
 }
@@ -35,4 +40,6 @@
   aspect-ratio: 1;
 
   border: 1px solid #000000;
+
+  text-align: center;
 }

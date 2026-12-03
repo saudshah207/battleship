@@ -126,6 +126,6 @@ describe("Players have their own gameboard", () => {
     expect(playerOne.attack(5, 4, playerTwo.gameboard)).toBe(true);
     expect(playerOne.attack(5, 4, playerTwo.gameboard)).toBe(undefined);
 
-    expect(playerTwo.attack(playerOne.gameboard)).not.toBe(undefined);
+    expect(playerTwo.attack(playerOne.gameboard)[0]).not.toBe(undefined);
   });
 });
